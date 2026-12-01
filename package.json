@@ -23,7 +23,7 @@
     "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
-    "@iobroker/testing": "^5.3.0",
+    "@iobroker/testing": "^6.3.4",
     "@tsconfig/node22": "^22.0.5",
     "@types/node": "^22.20.1",
     "eslint": "^10.8.0",
