@@ -49,6 +49,14 @@ const VSU_RENAME_ALIASES = {
   doorlockstatusvehicle: "doorLockStatusOverall",
 };
 
+// The aliased value must use the legacy value set of the alias key. Only needed where
+// the two enums differ:
+//   doorlockstatusvehicle: 0 UNLOCKED, 1 INTERNAL_LOCKED, 2 EXTERNAL_LOCKED, 3 SELECTIVE_UNLOCKED
+//   doorLockStatusOverall (legacy, read by main.js): 0 = locked, 1 = unlocked
+const VSU_ALIAS_INT_CONVERT = {
+  doorlockstatusvehicle: (value) => (value === 1 || value === 2 ? 0 : 1),
+};
+
 /**
  * Convert VSU metadata into legacy timestamp/status fields.
  * @param {object} legacy - target object
@@ -168,7 +176,12 @@ function buildRenameAlias(key, legacyAttr) {
     return null;
   }
   // Shallow copy so the alias is an independent state entry.
-  return [aliasKey, Object.assign({}, legacyAttr)];
+  const aliasAttr = Object.assign({}, legacyAttr);
+  const convert = VSU_ALIAS_INT_CONVERT[key];
+  if (convert && aliasAttr.intValue != null) {
+    aliasAttr.intValue = convert(aliasAttr.intValue);
+  }
+  return [aliasKey, aliasAttr];
 }
 
 /**
